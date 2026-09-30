@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { Providers } from '../components/Providers';
 import { Navbar } from '../components/Navbar';
@@ -29,7 +30,22 @@ export default function RootLayout({
           </main>
           <Footer />
         </Providers>
+
+        <Script id="knogents-widget-config" strategy="afterInteractive">
+          {`
+            window.widgetConfig = {
+              chatbotId: "1e648095-a4a2-4442-ab02-9a849ac78461"
+            };
+          `}
+        </Script>
+        <Script
+          id="rag-widget-script"
+          src="https://knogents.vercel.app/embed.js"
+          strategy="afterInteractive"
+          data-id="1e648095-a4a2-4442-ab02-9a849ac78461"
+        />
       </body>
     </html>
   );
 }
+
